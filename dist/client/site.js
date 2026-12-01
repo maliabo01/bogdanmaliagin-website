@@ -139,15 +139,10 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', event 
   if (event.matches && menuDrawer.classList.contains('is-closing')) menuDrawer.close();
 });
 const essayPhotographs = [
-  {asset:'6fdab0d7-c331-4b70-b5ea-ec45875282c0_rw_1200.jpg?h=e4630edf175593d15c81da164af9b9e8', ratio:1778, alt:'A motorcyclist among the trees'},
-  {asset:'6fdb4aaf-ee8e-49a2-a3db-ce0da0a76db6_rw_1200.jpg?h=a2ed47da2c39678142fbeffc4e71dc2a', ratio:1778, alt:'A coastal rock formation in evening light'},
-  {asset:'dea3028e-69c7-4a9e-a149-a9252c0bd053_rw_600.jpg?h=eb8a8a346e9f32d5e7f2b4fcc2157570', ratio:563, alt:'A drink being prepared at a bar'},
-  {asset:'01c3da5e-5a51-44fb-a488-57a3f8252f34_rw_1200.jpg?h=027ced196ff586944157b988e818765f', ratio:1779, alt:'A flag silhouetted against an orange sunset'},
-  {asset:'e1b60733-f32b-4860-858b-169e077065af_rw_1200.jpg?h=883988b4fa82ca94260ecccab300aa80', ratio:1778, alt:'A rocky mountain valley beneath a twilight sky'},
-  {asset:'74213495-e5b5-4044-aaa3-e0864b49d6d0_rw_600.jpg?h=387b04257f784efc8a2899d750403e05', ratio:800, alt:'A rocky coastline seen from above at sunset'},
-  {asset:'bca2cdb8-23bd-4cbc-bb2d-6f0d9c1ad493_rw_600.jpg?h=228b487d71ebe36a9925f32f5b5f7426', ratio:1000, alt:'Sunlight falling through a dense forest'},
-  {asset:'2d1706f8-4a05-4210-bda2-83fc2b8eb67f_rw_1200.jpg?h=ed80a5b587a129bcb88e3f04154483e4', ratio:1501, alt:'A sheep standing on a rocky hillside'},
-  {asset:'e8e70973-c27d-4243-9965-e5c1f3d08ce7_rw_1200.jpg?h=35149be9e25539ce61693253daed9b70', ratio:1778, alt:'The Milky Way framed by trees'}
+  {src:`${portfolioCdn}/6fdab0d7-c331-4b70-b5ea-ec45875282c0_rw_1200.jpg?h=e4630edf175593d15c81da164af9b9e8`, ratio:'1.778', alt:'A motorcyclist among the trees'},
+  {src:'photos/mobile-gallery-boxing-ring.jpg', ratio:'1536 / 864', alt:'Two men in a boxing ring, one carrying a championship belt'},
+  {src:'photos/mobile-gallery-car-in-snow.jpg', ratio:'1049 / 1865', alt:'A car with its headlights on in the snow at night'},
+  {src:'photos/mobile-gallery-lakeside-campsite.jpg', ratio:'1', alt:'A tent and a parked vehicle by a wooded lake'}
 ];
 
 if (page === 'home') {
@@ -180,9 +175,9 @@ if (page === 'home') {
           </figure>
         </div>
         <ul class="essay-strip" aria-label="Portfolio photographs" tabindex="0">
-          ${essayPhotographs.map(({asset, ratio, alt}) => `
-            <li style="--photo-ratio: ${ratio / 1000}">
-              <img src="${portfolioCdn}/${asset}" alt="${alt}" loading="lazy" decoding="async">
+          ${essayPhotographs.map(({src, ratio, alt}) => `
+            <li style="--photo-ratio: ${ratio}">
+              <img src="${src}" alt="${alt}" loading="lazy" decoding="async">
             </li>`).join('')}
         </ul>
         <div class="essay-action">
